@@ -1,0 +1,38 @@
+[
+  {
+    "id": "d_001",
+    "author": "RZ",
+    "initials": "RZ",
+    "color": "from-emerald-900 to-teal-600",
+    "title": "Apa perbedaan Fi'il Madhi dan Fi'il Mudhari?",
+    "category": "Nahwu",
+    "level": "Pemula",
+    "replies": 2,
+    "views": 127,
+    "timestamp": 1751407316
+  },
+  {
+    "id": "d_002",
+    "author": "FA",
+    "initials": "FA",
+    "color": "from-violet-900 to-purple-600",
+    "title": "Cara menentukan Isim Ma'rifah dan Isim Nakiroh",
+    "category": "Nahwu",
+    "level": "Menengah",
+    "replies": 5,
+    "views": 342,
+    "timestamp": 1751493716
+  },
+  {
+    "id": "d_003",
+    "author": "UK",
+    "initials": "UK",
+    "color": "from-rose-900 to-pink-600",
+    "title": "Materi I'rob Kalimat: Alif Lam Syamsiyah",
+    "category": "Sharaf",
+    "level": "Mahir",
+    "replies": 1,
+    "views": 89,
+    "timestamp": 1751407316
+  }
+]

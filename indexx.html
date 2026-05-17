@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-NahwuKu | Belajar Nahwu Kapan Saja, di Mana Saja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="shortcut icon" href="1756864248.png" type="image/x-icon">
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <!-- Logo -->
+       <div class="flex items-center space-x-2">
+        <img src="1756864248.png" alt="Logo" class="h-7 w-7">
+        <h1 class="text-2xl font-bold text-blue-600 ">E-Nahwuku</h1>
+      </div>
+     <!--<div class="text-2xl font-bold text-blue-600">
+        E-NahwuKu
+      </div>-->
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-blue-600 hover:text-gray-700 transition">Beranda</a>
+        <a href="#materi" class="text-gray-700 hover:text-blue-600 transition">Materi</a>
+        <a href="#tentang" class="text-gray-700 hover:text-blue-600 transition">Tentang</a>
+        <a href="https://instagram.com/maulazidhanainul_" class="text-gray-700 hover:text-blue-600 transition">Kontak</a>
+      </nav>
+
+      <!-- CTA Buttons -->
+      <div class="hidden md:flex space-x-4">
+        <a href="login.php" class="px-4 py-2 text-blue-600 hover:text-blue-800 transition">Masuk</a>
+        <a href="register.php" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Daftar</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden flex items-center">
+        <button id="menu-toggle" class="text-gray-700 focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-white border-t md:hidden px-4 py-2">
+      <a href="index.html" class="block py-2 text-gray-700">Beranda</a>
+      <a href="#materi" class="block py-2 text-gray-700">Materi</a>
+      <a href="#tentang" class="block py-2 text-gray-700">Tentang</a>
+      <a href="https://instagram.com/maulazidhanainul_" class="block py-2 text-gray-700">Kontak</a>
+      <div class="pt-2 pb-4 space-y-2">
+        <a href="login.php" class="block px-4 py-2 text-blue-600 border border-blue-600 rounded text-center">Masuk</a>
+        <a href="register.php" class="block px-4 py-2 bg-blue-600 text-white rounded text-center">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+    <div class="container mx-auto px-3 flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 mb-10 md:mb-0">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Belajar Nahwu Kapan Saja, di Mana Saja, dengan <br>E-NahwuKu</h1>
+        <p class="text-lg mb-6 opacity-90">Platform e-learning terbaik untuk santri siswa dan profesional dengan akses ke ribuan materi nahwu dan sharaf berkualitas.</p>
+        <a href="login.php" class="px-8 py-3 bg-white text-blue-700 rounded-lg font-semibold hover:bg-gray-100 transition shadow-md">
+          Jelajahi Materi
+        </a>
+      </div>
+      <div class="md:w-1/2 flex justify-center">
+        <img src="icon1756789853.png" alt="Ilustrasi Belajar" class="max-w-full h-auto">
+      </div>
+    </div>
+  </section>
+
+
+  <section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Judul -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-blue-600 mb-4">Fitur Lengkap untuk Pengalaman Belajar Terbaik</h2>
+      <p class="text-lg text-gray-600">Platform kami dirancang agar kamu bisa belajar dengan nyaman, fleksibel, dan efektif — kapan saja, di mana saja.</p>
+    </div>
+
+    <!-- Grid Fitur -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <!-- Fitur 1: Akses 24/7 -->
+      <div class="flex flex-col items-center text-center p-6 rounded-lg hover:shadow-lg transition duration-300 border border-gray-100">
+        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-5">
+          <i class="fas fa-clock text-2xl text-blue-600"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Akses 24/7</h3>
+        <p class="text-gray-600">Belajar kapan saja sesuai jadwalmu. Tidak ada batas waktu, semua kursus bisa diakses seumur hidup.</p>
+      </div>
+
+      <!-- Fitur 2: Video Interaktif 
+      <div class="flex flex-col items-center text-center p-6 rounded-lg hover:shadow-lg transition duration-300 border border-gray-100">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-5">
+          <i class="fas fa-video text-2xl text-green-600"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Video Interaktif</h3>
+        <p class="text-gray-600">Tonton video berkualitas HD dengan subtitle, kecepatan bisa diatur, dan dilengkapi quiz interaktif.</p>
+      </div>
+
+      Fitur 3: Sertifikat Resmi -->
+      <div class="flex flex-col items-center text-center p-6 rounded-lg hover:shadow-lg transition duration-300 border border-gray-100">
+        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-5">
+          <i class="fas fa-certificate text-2xl text-purple-600"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Sertifikat</h3>
+        <p class="text-gray-600">Dapatkan sertifikat digital setelah menyelesaikan kursus.</p>
+      </div> 
+
+      <!-- Fitur 4: Kuis & Tugas -->
+      <div class="flex flex-col items-center text-center p-6 rounded-lg hover:shadow-lg transition duration-300 border border-gray-100">
+        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-5">
+          <i class="fas fa-clipboard-check text-2xl text-orange-600"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Kuis & Tugas</h3>
+        <p class="text-gray-600">Uji pemahamanmu dengan kuis otomatis dan tugas praktik yang langsung dinilai oleh sistem atau mentor.</p>
+      </div>
+
+      <!-- Fitur 5: Komunitas Belajar -->
+      <div class="flex flex-col items-center text-center p-6 rounded-lg hover:shadow-lg transition duration-300 border border-gray-100">
+        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mb-5">
+          <i class="fas fa-users text-2xl text-teal-600"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Komunitas Belajar</h3>
+        <p class="text-gray-600">Bergabung dengan ribuan siswa lain, diskusi di forum, tanya jawab dengan instruktur, dan dapatkan dukungan belajar.</p>
+      </div>
+
+      <!-- Fitur 6: Belajar di HP -->
+      <div class="flex flex-col items-center text-center p-6 rounded-lg hover:shadow-lg transition duration-300 border border-gray-100">
+        <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mb-5">
+          <i class="fas fa-mobile-alt text-2xl text-pink-600"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Belajar di HP</h3>
+        <p class="text-gray-600">Gunakan aplikasi mobile kami atau akses langsung dari browser HP. Belajar sambil naik bus? Bisa!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Kursus Unggulan -->
+  <section class="py-16 bg-white" id="materi">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Materi Unggulan</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Kursus 1 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-300">
+          <img src="img/A traditional Islamic yellow book (kitab kuning) with Arabic grammar notes open on a wooden desk, warm lighting, in a quiet Islamic boarding school library, realistic style..jpg" alt="materi" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Kalimat dan Jenisnya dalam Ilmu Nahwu</h3>
+            <p class="text-gray-600 mb-3">Kalimat dalam bahasa Arab terbagi menjadi ism, fi’il, dan harf. Memahami jenis ini penting untuk memahami susunan kalimat.</p>
+            <div class="flex items-center mb-3">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+              <span class="ml-2 text-sm text-gray-500">(4.0)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <a href="login.php" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Lihat Materi</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kursus 2 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-300">
+          <img src="img/An Indonesian student (santri) wearing sarong and peci reading Arabic grammar book (Nahwu) in a traditional Islamic school (pesantren), with classic bookshelves in the background, soft natural light.jpg" alt="materi" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Pengantar Tashrif Fi'il Madhi</h3>
+            <p class="text-gray-600 mb-3">Tashrif fi'il madhi adalah tahap awal dalam mempelajari perubahan bentuk kata kerja dalam ilmu Sharaf.</p>
+            <div class="flex items-center mb-3">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="ml-2 text-sm text-gray-500">(4.5)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <a href="login.php" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Lihat Materi</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kursus 3 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-300">
+          <img src="img/Arabic calligraphy on parchment paper with grammar annotations, classical Islamic style, background of old Islamic manuscripts and ink pens, soft golden glow.jpg" alt="materi" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold mb-2">Mengenal I’rab: Fungsi Kata dalam Kalimat</h3>
+            <p class="text-gray-600 mb-3">I’rab adalah perubahan akhir kata yang menunjukkan kedudukan kata tersebut dalam struktur kalimat Arab.</p>
+            <div class="flex items-center mb-3">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="ml-2 text-sm text-gray-500">(5.0)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <a href="login.php" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Lihat Materi</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section class="py-16 bg-gray-50" id="tentang">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <div class="lg:w-1/2">
+          <h2 class="text-3xl font-bold mb-6 text-blue-600">Tentang Kami</h2>
+          <p class="text-gray-600 mb-4">
+            E-NahwuKu adalah platform pembelajaran daring yang dirancang untuk membantu santri, siswa, dan profesional mengembangkan keterampilan baru secara fleksibel dan efektif.
+          </p>
+          <ul class="space-y-3 text-gray-600">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i> Akses 24/7 dari mana saja
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i> Materi yang sangat mudah dipahami
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i> Sertifikat setelah menyelesaikan materi
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i> Komunitas belajar aktif 
+            </li>
+          </ul>
+        </div>
+        <div class="lg:w-1/2 flex justify-center">
+          <img src="icon17567903.png" alt="Tentang Kami" class=" max-w-full h-auto">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Apa Kata Mereka?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Testimoni 1 -->
+      <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+        <div class="text-yellow-400 mb-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-600 italic mb-4">"Materinya sangat mudah dipahami, instruktur responsif, dan saya langsung bisa sangat mudah memahami"</p>
+        <div class="font-semibold">— Aisyah, Santri SMP YPI Al-Hidayah</div>
+      </div>
+
+      <!-- Testimoni 2 -->
+      <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+        <div class="text-yellow-400 mb-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <p class="text-gray-600 italic mb-4">"Platformnya cepat, bisa belajar kapan saja."</p>
+        <div class="font-semibold">— Siti, Pelajar SMP Al-Musyafa</div>
+      </div>
+
+      <!-- Testimoni 3 -->
+      <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+        <div class="text-yellow-400 mb-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-600 italic mb-4">"Belajar Nahwu dan Sharaf di sini bikin saya bisa baca kitab kuning. Support komunitasnya luar biasa!"</p>
+        <div class="font-semibold">— Raka, Siswa SMA PMS</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section class="py-12 bg-blue-700 text-white">
+  <div class="container mx-auto px-4 text-center">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="text-4xl font-bold">10.000+</div>
+        <div class="text-blue-200">Siswa Terdaftar</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold">50+</div>
+        <div class="text-blue-200">Kursus Tersedia</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold">95%</div>
+        <div class="text-blue-200">Tingkat Penyelesaian</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold mb-4 text-blue-600">Siap Mulai Belajar?</h2>
+    <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Gabung sekarang dan akses ribuan kursus berkualitas dari instruktur ahli.</p>
+    <div class="space-x-4">
+      <a href="register.php" class="inline-block px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Daftar Gratis</a>
+      <a href="login.php" class="inline-block px-8 py-3 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition">Masuk Akun</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4 max-w-3xl">
+    <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Pertanyaan Umum</h2>
+    <div class="space-y-6">
+
+      <div class="border-b pb-4">
+        <h3 class="font-semibold text-lg">Apakah materi ini gratis?</h3>
+        <p class="text-gray-600 mt-2">Beberapa kursus gratis, sebagian besar berbayar. Ada juga paket langganan bulanan.</p>
+      </div>
+
+      <div class="border-b pb-4">
+        <h3 class="font-semibold text-lg">Apakah saya dapat sertifikat?</h3>
+        <p class="text-gray-600 mt-2">Ya, semua materi yang diselesaikan memberikan sertifikat digital yang bisa dibagikan.</p>
+      </div>
+
+      <div class="border-b pb-4">
+        <h3 class="font-semibold text-lg">Berapa lama akses materi?</h3>
+        <p class="text-gray-600 mt-2">Akses seumur hidup! Kamu bisa belajar ulang kapan saja.</p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg">Bagaimana cara pembayarannya?</h3>
+        <p class="text-gray-600 mt-2">Materi ini 100% gratis!, dan tidak ada pembayarannya.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+  <!-- Footer -->
+  <footer class="bg-blue-600 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Kolom 1 -->
+        <div>
+          <h3 class="text-xl font-bold mb-4">E-NahwuKu</h3>
+          <p class="text-white mb-4">Platform pembelajaran masa depan. Belajar Nahwu Sharaf lebih mudah, lebih cepat, dan lebih menyenangkan.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-white hover:text-white"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white hover:text-white"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/maulazidhanainul_" class="text-white hover:text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white hover:text-white"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Kolom 2 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Tautan Cepat</h3>
+          <ul class="space-y-2 text-white">
+            <li><a href="#hero" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="#materi" class="hover:text-white transition">Materi</a></li>
+            <li><a href="#tentang" class="hover:text-white transition">Tentang Kami</a></li>
+            <li><a href="https://instagram.com/maulazidhanainul_" class="hover:text-white transition">Kontak</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Materi Populer</h3>
+          <ul class="space-y-2 text-white">
+            <li><a href="#" class="hover:text-white transition">Pintar Nahwu</a></li>
+            <li><a href="#" class="hover:text-white transition">Pintar Sharaf</a></li>
+            <li><a href="#" class="hover:text-white transition"></a></li>
+            <li><a href="#" class="hover:text-white transition"></a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Kontak</h3>
+          <ul class="space-y-2 text-white">
+            <li><i class="fas fa-envelope mr-2"></i> zidhanmaula@gmail.com</li>
+            <li><i class="fas fa-phone mr-2"></i> +62 8953 3607 9968</li>
+            <li><i class="fas fa-map-marker-alt mr-2"></i> Kendal, Indonesia</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="border-white-700 my-8">
+
+      <div class="text-center text-white text-sm">
+        &copy; 2025 E-NahwuKu. Hak Cipta Dilindungi. <a href="https://www.instagram.com/maulazidhanainul_" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-yellow">by: Santri Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

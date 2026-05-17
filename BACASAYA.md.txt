@@ -1,0 +1,136 @@
+# 🎓 E-nahwuku – Platform Pembelajaran Nahwu Sharaf Online
+
+![E-Learning Website](https://enahwuku.netlify.app/)
+*Platform e-learning modern berbasis web dengan fitur login, registrasi, dashboard siswa & admin, serta desain responsif menggunakan PHP, MySQL, Tailwind CSS, dan JavaScript.*
+
+---
+
+## 🔍 Deskripsi Proyek
+
+**E-Nahwuku** adalah sistem pembelajaran daring (online learning) yang dirancang untuk membantu siswa dan institusi pendidikan dalam mengakses materi, mengelola kursus, dan melacak progres belajar secara efisien. Proyek ini dikembangkan sebagai solusi edukasi digital yang fleksibel, mudah digunakan, dan siap dikembangkan lebih lanjut.
+
+Fitur utama:
+- ✅ Halaman utama (landing page) menarik
+- ✅ Fitur registrasi & login dengan validasi
+- ✅ Otentikasi berbasis database (MySQL)
+- ✅ Dashboard dinamis: siswa & admin
+- ✅ Desain responsif (mobile-friendly)
+- ✅ Sistem role-based access control
+- ✅ Teknologi modern: PHP, MySQL, Tailwind CSS, JS
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+| Komponen       | Teknologi                     |
+|----------------|-------------------------------|
+| Frontend       | HTML, CSS (Tailwind), JavaScript, Font Awesome |
+| Backend        | PHP (tanpa framework)         |
+| Database       | MySQL                         |
+| Server         | XAMPP / Laragon / LAMP Stack  |
+| Hosting        | Lokal atau server PHP + MySQL |
+
+---
+
+## 📂 Struktur Folder
+
+e-learning/
+├── config/
+│ └── database.php # Koneksi ke database
+├── register.php # Form pendaftaran user
+├── login.php # Form login user
+├── dashboard.php # Dashboard berdasarkan role
+├── logout.php # Logout session
+├── index.php # Landing page
+└── README.md # Dokumentasi proyek
+
+
+---
+
+## 🚀 Cara Menjalankan Proyek
+
+1. **Instal XAMPP / Laragon**
+   - Jalankan Apache dan MySQL
+
+2. **Import Database**
+   - Buka `phpMyAdmin` → Buat database `e_learning`
+   - Jalankan SQL berikut:
+
+     ```sql
+     CREATE TABLE users (
+         id INT AUTO_INCREMENT PRIMARY KEY,
+         nama VARCHAR(100) NOT NULL,
+         email VARCHAR(100) UNIQUE NOT NULL,
+         password VARCHAR(255) NOT NULL,
+         role ENUM('siswa', 'admin') DEFAULT 'siswa',
+         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+     );
+     ```
+
+3. **Letakkan File**
+   - Simpan semua file di folder `htdocs/e-learning`
+
+4. **Jalankan di Browser**
+   - Buka: `http://localhost/e-learning`
+
+---
+
+## 🧪 Akun Demo
+
+| Role   | Email               | Password     |
+|--------|---------------------|--------------|
+| Siswa  | `siswa@example.com` | `12345`      |
+| Admin  | `admin@example.com` | `admin123`   |
+
+> *Catatan: Daftar akun otomatis tersimpan saat registrasi.*
+
+---
+
+## 💡 Pengembangan Lebih Lanjut
+
+Fitur yang bisa ditambahkan:
+- [ ] Reset password via email
+- [ ] Upload materi & tugas
+- [ ] Forum diskusi
+- [ ] Notifikasi real-time
+- [ ] Aplikasi mobile (PWA)
+- [ ] Integrasi dengan Google Classroom
+
+---
+
+## 🙌 Support & Donasi
+
+Proyek ini dibuat dengan sepenuh hati. Jika kamu suka dan ingin mendukung pengembangan lebih lanjut, kamu bisa "mentraktir" secangkir kopi 😊
+
+### 💳 Traktir via:
+- **Bank BRI**: 2240-01-015028-50-4  
+- **OVO / DANA**: 0895-3360-79968  
+
+### 🌐 Media Sosial:
+- Instagram: [@maulazidhanainul_](https://instagram.com/maulazidhanainul_) & [@codeziqo](https://instagram.com/codeziqo)
+- Facebook: [Ziqo Code](https://facebook.com/ZiqoCode)
+
+---
+
+## 🛡️ Lisensi
+
+Proyek ini bebas digunakan, dimodifikasi, dan dikembangkan untuk tujuan pembelajaran dan komersial selama menyertakan kredit.
+
+---
+
+## 👨‍💻 Code & Design by © ZiqoCode
+
+> Dibuat dengan ❤️ oleh **Rizqi Zidhani Maula**  
+> Ingin website custom seperti ini?  
+> 🔗 [Custom Website: https://okijokiku.netlify.app](https://okijokiku.netlify.app)
+
+---
+
+🎉 Terima kasih telah menggunakan E-Nahwuku!
+
+
+nko sg foto" baru dokok ng folder assets\img yoo
+sk" ku rdok bingung op neh okkk, ngger tutp setngh, ojo tutup pol/sleep
+malah info beasiswa hahahah
+ak iku rung dftar e, gk kober podooo we utbk tgl piro
+29, isuk jm 6.45, edan ra ahhahah sakkkeeee aku ssk sabtu lumayan iso muter" undip, pdo ng undip jga, jm 4 siap" mangkat dewe?ke bap

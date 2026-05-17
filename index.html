@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Nasha — E-Learning Nahwu Sharaf</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
+                        'arabic': ['Amiri', 'Noto Naskh Arabic', 'serif'],
+                    },
+                    colors: {
+                        'biru': {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#0f1d3d',
+                        },
+                        'gold': {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection {
+            background: #bfdbfe;
+            color: #1e3a8a;
+        }
+        .mask-fade-b {
+            mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+        }
+        .mask-fade-x {
+            mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+        .pattern-islamic {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M40 0l40 40-40 40L0 40zm0 10L10 40l30 30 30-30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pattern-dot {
+            background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes float-delay {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 0.2; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delay { animation: float-delay 5s ease-in-out infinite 1s; }
+        .animate-pulse-ring { animation: pulse-ring 3s ease-in-out infinite; }
+        .animate-slide-up { animation: slide-up 0.6s ease-out forwards; }
+        .arabic-text {
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+            line-height: 2.2;
+            direction: rtl;
+            unicode-bidi: isolate;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .card-hover {
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15);
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .tab-active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .quiz-option { transition: all 200ms ease; }
+        .quiz-option:hover:not(.selected):not(.correct):not(.wrong) {
+            border-color: #2563eb;
+            background: rgba(37, 99, 235, 0.05);
+        }
+        .quiz-option.selected { border-color: #2563eb; background: rgba(37, 99, 235, 0.1); }
+        .quiz-option.correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.15); }
+        .quiz-option.wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+        .nav-blur {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="font-sans text-neutral-900 bg-white antialiased overflow-x-hidden">
+ 
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-neutral-200/50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-biru-500 to-biru-700 flex items-center justify-center shadow-md shadow-biru-200">
+                    <span class="font-arabic text-white text-lg font-bold leading-none">ن</span>
+                </div>
+                <span class="text-lg font-bold tracking-tight text-biru-900">E-Nasha</span>
+            </a>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#beranda" class="px-4 py-2 text-sm font-500 text-neutral-600 hover:text-biru-700 rounded-lg hover:bg-biru-50 transition-all duration-200">Beranda</a>
+                <a href="#materi" class="px-4 py-2 text-sm font-500 text-neutral-600 hover:text-biru-700 rounded-lg hover:bg-biru-50 transition-all duration-200">Materi</a>
+                <a href="#fitur" class="px-4 py-2 text-sm font-500 text-neutral-600 hover:text-biru-700 rounded-lg hover:bg-biru-50 transition-all duration-200">Fitur</a>
+                <a href="#kuis" class="px-4 py-2 text-sm font-500 text-neutral-600 hover:text-biru-700 rounded-lg hover:bg-biru-50 transition-all duration-200">Kuis</a>
+                <a href="about.html" class="px-4 py-2 text-sm font-500 text-neutral-600 hover:text-biru-700 rounded-lg hover:bg-biru-50 transition-all duration-200">Tentang</a>
+            </div>
+            <div class="flex items-center gap-3">
+    <a href="login.php" class="hidden sm:inline-flex text-sm font-600 text-biru-700 hover:text-biru-800 px-4 py-2 rounded-lg hover:bg-biru-50 transition-all">Masuk</a>
+    <a href="register.php" class="text-sm font-600 text-white bg-gradient-to-r from-biru-600 to-biru-700 hover:from-biru-700 hover:to-biru-800 px-5 py-2.5 rounded-xl shadow-md shadow-biru-200 hover:shadow-lg hover:shadow-biru-300 transition-all duration-200">Daftar Gratis</a>
+    <button id="mobileToggle" onclick="toggleMobile()" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-neutral-100 transition">
+        <iconify-icon icon="solar:hamburger-menu-linear" width="22" class="text-neutral-700"></iconify-icon>
+    </button>
+</div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden border-t border-neutral-100 bg-white/95 backdrop-blur-lg">
+            <div class="px-5 py-4 flex flex-col gap-1">
+                <a href="#beranda" onclick="toggleMobile()" class="px-4 py-3 text-sm font-500 text-neutral-700 rounded-xl hover:bg-biru-50 hover:text-biru-700 transition">Beranda</a>
+                <a href="#materi" onclick="toggleMobile()" class="px-4 py-3 text-sm font-500 text-neutral-700 rounded-xl hover:bg-biru-50 hover:text-biru-700 transition">Materi</a>
+                <a href="#fitur" onclick="toggleMobile()" class="px-4 py-3 text-sm font-500 text-neutral-700 rounded-xl hover:bg-biru-50 hover:text-biru-700 transition">Fitur</a>
+                <a href="#kuis" onclick="toggleMobile()" class="px-4 py-3 text-sm font-500 text-neutral-700 rounded-xl hover:bg-biru-50 hover:text-biru-700 transition">Kuis</a>
+                <a href="#tentang" onclick="toggleMobile()" class="px-4 py-3 text-sm font-500 text-neutral-700 rounded-xl hover:bg-biru-50 hover:text-biru-700 transition">Tentang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section id="beranda" class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-b from-biru-950 via-biru-900 to-biru-800">
+        <div class="absolute inset-0 pattern-islamic"></div>
+        <div class="absolute inset-0 pattern-dot"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-biru-500/10 rounded-full blur-3xl animate-pulse-ring"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-gold-500/8 rounded-full blur-3xl animate-pulse-ring" style="animation-delay:1.5s"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-biru-400/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-32 left-8 sm:left-16 arabic-text text-white/[0.04] text-6xl sm:text-8xl font-bold animate-float select-none">بسم الله</div>
+        <div class="absolute bottom-24 right-8 sm:right-16 arabic-text text-white/[0.04] text-5xl sm:text-7xl font-bold animate-float-delay select-none">الرحمن الرحيم</div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 py-32 sm:py-0 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 mb-8">
+                        <span class="w-2 h-2 rounded-full bg-biru-400 animate-pulse"></span>
+                        <span class="text-xs font-600 text-biru-300 tracking-wide uppercase">Platform Belajar Nahwu Sharaf</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-500 text-white leading-[0.95] tracking-tight mb-6">
+                        Kuasai Bahasa<br>Arab dengan
+                        <span class="relative inline-block">
+                            <span class="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-biru-300 to-gold-300">Mudah</span>
+                            <span class="absolute bottom-1 left-0 right-0 h-3 bg-biru-400/20 rounded-full -z-0"></span>
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-white/60 font-300 leading-relaxed mb-10 max-w-lg mx-auto lg:mx-0">
+                        E-Nasha membantu Anda memahami ilmu Nahwu dan Sharaf secara sistematis, interaktif, dan menyenangkan. Dari pemula hingga mahir.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="login.php" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-biru-800 font-600 text-sm rounded-2xl hover:bg-biru-50 shadow-lg shadow-black/20 hover:shadow-xl transition-all duration-300">
+                            Mulai Belajar
+                            <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                        </a>
+                        <button onclick="openModal('videoModal')" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/10 border border-white/15 text-white font-500 text-sm rounded-2xl hover:bg-white/15 transition-all duration-300">
+                            <iconify-icon icon="solar:play-circle-bold" width="20" class="text-biru-400"></iconify-icon>
+                            Lihat Demo
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-8 mt-12 justify-center lg:justify-start">
+                        <div>
+                            <div class="text-2xl font-bold text-white">2.500+</div>
+                            <div class="text-xs text-white/40 mt-0.5">Pelajar Aktif</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/15"></div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">120+</div>
+                            <div class="text-xs text-white/40 mt-0.5">Materi Lengkap</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/15"></div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">4.9</div>
+                            <div class="text-xs text-white/40 mt-0.5 flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="12" class="text-gold-400"></iconify-icon>
+                                Rating
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm">
+                        <div class="relative bg-white/10 backdrop-blur-md border border-white/10 rounded-[2rem] p-6 shadow-2xl">
+                            <img src="assets/img/materi.png" alt="Belajar Nahwu Sharaf" class="w-full h-56 object-cover rounded-2xl mb-5" onerror="this.src='https://picsum.photos/seed/nasha-hero/400/280.jpg'">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-biru-500 to-biru-700 flex items-center justify-center">
+                                    <iconify-icon icon="solar:book-2-bold" width="20" class="text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-600 text-white">Nahwu Dasar</div>
+                                    <div class="text-xs text-white/50">Bab 1 — Kalam</div>
+                                </div>
+                                <div class="ml-auto px-2.5 py-1 bg-biru-500/20 rounded-lg">
+                                    <span class="text-xs font-600 text-biru-300">75%</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-biru-400 to-biru-500 rounded-full" style="width:75%"></div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 sm:-left-8 bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-3 animate-float shadow-lg">
+                            <div class="flex items-center gap-2">
+                                <iconify-icon icon="solar:medal-ribbons-star-bold" width="22" class="text-gold-400"></iconify-icon>
+                                <div>
+                                    <div class="text-xs font-600 text-white">Achievement!</div>
+                                    <div class="text-[10px] text-white/50">Mubtada' Master</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-3 -left-3 sm:-left-6 bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-3 animate-float-delay shadow-lg">
+                            <div class="flex items-center gap-2">
+                                <iconify-icon icon="solar:fire-bold" width="22" class="text-orange-400"></iconify-icon>
+                                <div>
+                                    <div class="text-xs font-600 text-white">7 Hari Streak</div>
+                                    <div class="text-[10px] text-white/50">Lanjutkan!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+
+    <!-- ========== TRUSTED BY ========== -->
+    <section class="py-12 border-b border-neutral-100">
+        <div class="max-w-5xl mx-auto px-5">
+            <p class="text-center text-xs font-600 text-blue-700 tracking-widest uppercase mb-8">Dipercaya oleh komunitas belajar terkemuka</p>
+            <div class="flex items-center justify-center gap-10 sm:gap-16 mask-fade-x opacity-40 flex-wrap">
+                <span class="font-serif text-lg sm:text-xl text-neutral-900 font-500">Pondok Al-Hikmah</span>
+                <span class="font-serif text-lg sm:text-xl text-neutral-900 font-500">Ma'had Nurul Ilmi</span>
+                <span class="font-serif text-lg sm:text-xl text-neutral-900 font-500">Darul Quran</span>
+                <span class="font-serif text-lg sm:text-xl text-neutral-900 font-500">Al-Bayan Institute</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MATERI ========== -->
+    <section id="materi" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-biru-50 border border-biru-100 mb-5">
+                    <iconify-icon icon="solar:book-bookmark-bold" width="14" class="text-biru-600"></iconify-icon>
+                    <span class="text-[11px] font-700 text-biru-700 tracking-wider uppercase">Materi Pembelajaran</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-500 tracking-tight text-neutral-900 mb-4">Jalur Belajar Terstruktur</h2>
+                <p class="text-sm text-neutral-500 font-300 leading-relaxed">Kurikulum Nahwu dan Sharaf yang disusun secara bertahap dari dasar hingga lanjutan</p>
+            </div>
+
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex bg-neutral-100 rounded-2xl p-1.5 gap-1">
+                    <button onclick="switchTab('nahwu')" id="tab-nahwu" class="tab-active px-6 py-2.5 text-sm font-600 rounded-xl transition-all duration-300">Nahwu</button>
+                    <button onclick="switchTab('sharaf')" id="tab-sharaf" class="px-6 py-2.5 text-sm font-600 text-neutral-500 rounded-xl hover:text-neutral-700 transition-all duration-300">Sharaf</button>
+                </div>
+            </div>
+
+            <!-- Nahwu -->
+            <div id="content-nahwu" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="1.jpg" alt="Kalam" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/nahwu-kalam/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-[10px] font-700 text-biru-700 tracking-wide uppercase">Dasar</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">12 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الكَلاَمُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Kalam</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Pengertian Kalam & Jenisnya</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Memahami definisi kalam, rukun-rukunnya, serta pembagian menjadi isim, fi'il, dan huruf.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon>
+                                <span class="text-xs text-neutral-400">3 jam</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon>
+                                <span class="text-xs font-600 text-neutral-600">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="icon3.png" alt="Mubtada" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/nahwu-mubtada/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-[10px] font-700 text-biru-700 tracking-wide uppercase">Dasar</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">8 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الْمُبْتَدَأُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Mubtada'</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Mubtada' dan Khabar</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Mempelajari subjek dan predikat dalam kalimat nominal, serta macam-macam khabar.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon>
+                                <span class="text-xs text-neutral-400">2.5 jam</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon>
+                                <span class="text-xs font-600 text-neutral-600">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="img/3.jpg" alt="Fi'il" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/nahwu-fiil/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-gold-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-gold-700 tracking-wide uppercase">Menengah</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">15 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الْفِعْلُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Fi'il</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Jenis-Jenis Fi'il</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Fi'il mudhari', fi'il madhi, dan fi'il amr beserta tanda-tanda i'rabnya secara detail.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon>
+                                <span class="text-xs text-neutral-400">4 jam</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon>
+                                <span class="text-xs font-600 text-neutral-600">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="icon5.png" alt="Huruf Jar" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/nahwu-jar/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-gold-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-gold-700 tracking-wide uppercase">Menengah</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">10 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">حُرُوفُ الْجَرِّ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Huruf Jar</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Huruf Jar & Athaf</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Huruf-huruf yang menyebabkan jar, termasuk huruf athaf dan pengaruhnya pada isim.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon>
+                                <span class="text-xs text-neutral-400">3 jam</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon>
+                                <span class="text-xs font-600 text-neutral-600">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/img/masjid5.jpg" alt="Na'at" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/nahwu-naat/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-rose-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-rose-700 tracking-wide uppercase">Lanjutan</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">10 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">النَّعْتُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Na'at</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Na'at dan Man'ut</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Sifat (na'at) yang mengikuti yang disifati (man'ut) dalam empat macam i'rab.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon>
+                                <span class="text-xs text-neutral-400">3.5 jam</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon>
+                                <span class="text-xs font-600 text-neutral-600">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/img/masjid2.jpg" alt="I'rab Al-Quran" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/nahwu-quran/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-rose-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-rose-700 tracking-wide uppercase">Lanjutan</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">20 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">إِعْرَابُ الْقُرْآنِ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">I'rab</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">I'rab Ayat Al-Qur'an</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Praktik i'rab langsung pada ayat-ayat Al-Qur'an untuk menguatkan pemahaman.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon>
+                                <span class="text-xs text-neutral-400">6 jam</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon>
+                                <span class="text-xs font-600 text-neutral-600">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sharaf -->
+            <div id="content-sharaf" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/img/masjid3.jpg" alt="Fi'il Madzi" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sharaf-mazi/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-[10px] font-700 text-biru-700 tracking-wide uppercase">Dasar</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">10 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الْفِعْلُ الْمَاضِي</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Fi'il Madzi</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Fi'il Madzi & Tashrifnya</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Wazan-wazan fi'il madzi, tashrifnya untuk berbagai dhomir, dan penggunaannya.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5"><iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon><span class="text-xs text-neutral-400">3 jam</span></div>
+                            <div class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon><span class="text-xs font-600 text-neutral-600">4.9</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/img/masjid6.jpg" alt="Fi'il Mudhari'" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sharaf-mudhari/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-gold-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-gold-700 tracking-wide uppercase">Menengah</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">12 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الْمُضَارِعُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Mudhari'</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Fi'il Mudhari' & Nashbnya</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Tashrif fi'il mudhari', huruf-huruf nashb, serta perubahan i'rab pada mudhari'.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5"><iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon><span class="text-xs text-neutral-400">4 jam</span></div>
+                            <div class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon><span class="text-xs font-600 text-neutral-600">4.8</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/img/masjid7.jpg" alt="Fi'il Amr" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sharaf-amr/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-gold-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-gold-700 tracking-wide uppercase">Menengah</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">8 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الأَمْرُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Fi'il Amr</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Fi'il Amr & Mazid</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Cara membuat fi'il amr dari madzi dan mudhari', serta fi'il mazid tsulatsi.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5"><iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon><span class="text-xs text-neutral-400">2.5 jam</span></div>
+                            <div class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon><span class="text-xs font-600 text-neutral-600">4.7</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/img/masjid8.jpg" alt="Isim Mabni" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sharaf-isim/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-rose-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-rose-700 tracking-wide uppercase">Lanjutan</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">14 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">اَلْمَبْنِيُّ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Mabni</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Isim Mabni & Mu'rab</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Membedakan isim yang mabni dan mu'rab, serta tanda-tanda i'rab isim secara lengkap.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5"><iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon><span class="text-xs text-neutral-400">5 jam</span></div>
+                            <div class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon><span class="text-xs font-600 text-neutral-600">4.9</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="icon7.png" alt="Fi'il Jamid" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sharaf-jamid/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-rose-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-rose-700 tracking-wide uppercase">Lanjutan</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">8 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الْجَامِدُ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Jamid</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Fi'il Jamid & Musharrif</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Fi'il yang tidak bisa ditashrif dan perbedaannya dengan fi'il musharrif.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5"><iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon><span class="text-xs text-neutral-400">2 jam</span></div>
+                            <div class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon><span class="text-xs font-600 text-neutral-600">4.6</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover group bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm">
+                    <div class="relative overflow-hidden">
+                        <img src="icon6.png" alt="Wazn" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sharaf-wazn/400/200.jpg'">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 bg-rose-100 backdrop-blur-sm rounded-lg text-[10px] font-700 text-rose-700 tracking-wide uppercase">Lanjutan</div>
+                        <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-lg text-[10px] font-600 text-white">18 Bab</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="arabic-text text-biru-700 text-lg">الْمِيزَانُ الصَّرْفِيُّ</span>
+                            <span class="text-neutral-300">·</span>
+                            <span class="text-xs text-neutral-400">Mizan</span>
+                        </div>
+                        <h3 class="text-base font-600 text-neutral-900 mb-2">Mizan Shorfi & Wazan</h3>
+                        <p class="text-xs text-neutral-500 font-300 leading-relaxed mb-4">Menyusun kata baru dengan mizan shorfi, memahami pola pembentukan kata bahasa Arab.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5"><iconify-icon icon="solar:clock-circle-linear" width="14" class="text-neutral-400"></iconify-icon><span class="text-xs text-neutral-400">5.5 jam</span></div>
+                            <div class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" width="13" class="text-gold-500"></iconify-icon><span class="text-xs font-600 text-neutral-600">5.0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FITUR ========== -->
+    <section id="fitur" class="py-20 sm:py-28 bg-stone-50">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-biru-50 border border-biru-100 mb-5">
+                    <iconify-icon icon="solar:star-shine-bold" width="14" class="text-biru-600"></iconify-icon>
+                    <span class="text-[11px] font-700 text-biru-700 tracking-wider uppercase">Keunggulan</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-500 tracking-tight text-neutral-900 mb-4">Belajar Jadi Lebih Mudah</h2>
+                <p class="text-sm text-neutral-500 font-300 leading-relaxed">Fitur-fitur yang dirancang khusus untuk mempercepat pemahaman Nahwu dan Sharaf Anda</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-biru-100 to-biru-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:notebook-bookmark-bold" width="24" class="text-biru-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Materi Interaktif</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Setiap materi dilengkapi contoh, penjelasan audio, dan latihan langsung.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-100 to-gold-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:diploma-verified-bold" width="24" class="text-gold-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Sertifikat</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Dapatkan sertifikat kelulusan setelah menyelesaikan setiap level pembelajaran.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-sky-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:chat-round-dots-bold" width="24" class="text-sky-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Tanya Ustadz</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Konsultasi langsung dengan ustadz/ahli Nahwu Sharaf untuk diskusi mendalam.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:chart-2-bold" width="24" class="text-violet-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Tracking Progress</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Pantau perkembangan belajar dengan dashboard yang informatif dan detail.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:gamepad-bold" width="24" class="text-rose-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Gamifikasi</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Raih poin, badge, dan naik level untuk menjaga semangat belajar.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:smartphone-2-bold" width="24" class="text-amber-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Akses Mobile</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Belajar kapan saja dan di mana saja melalui smartphone dengan UX optimal.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:users-group-rounded-bold" width="24" class="text-teal-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Komunitas</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Bergabung dengan komunitas belajar dan saling berdiskusi dengan sesama pelajar.</p>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-lime-100 to-lime-200 flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:refresh-circle-bold" width="24" class="text-lime-700"></iconify-icon>
+                    </div>
+                    <h3 class="text-sm font-700 text-neutral-900 mb-2">Spaced Repetition</h3>
+                    <p class="text-xs text-neutral-500 font-300 leading-relaxed">Sistem pengulangan terjadwal agar materi yang dipelajari tertanam jangka panjang.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== KUIS ========== -->
+    <section id="kuis" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-3xl mx-auto px-5">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-biru-50 border border-biru-100 mb-5">
+                    <iconify-icon icon="solar:question-circle-bold" width="14" class="text-biru-600"></iconify-icon>
+                    <span class="text-[11px] font-700 text-biru-700 tracking-wider uppercase">Coba Sekarang</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-500 tracking-tight text-neutral-900 mb-4">Kuis Mini Nahwu</h2>
+                <p class="text-sm text-neutral-500 font-300 leading-relaxed">Uji pemahaman dasar Nahwu Anda dengan 5 soal pilihan ganda berikut</p>
+            </div>
+            <div id="quizContainer" class="bg-stone-50 rounded-3xl border border-neutral-100 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <span id="quizProgress" class="text-xs font-600 text-neutral-500">Soal 1 dari 5</span>
+                    <span id="quizScore" class="text-xs font-600 text-biru-600">Skor: 0</span>
+                </div>
+                <div class="w-full h-1.5 bg-neutral-200 rounded-full mb-8 overflow-hidden">
+                    <div id="quizBar" class="h-full bg-gradient-to-r from-biru-500 to-biru-600 rounded-full transition-all duration-500" style="width: 20%"></div>
+                </div>
+                <div id="quizQuestion" class="text-center mb-8">
+                    <div id="arabicQ" class="arabic-text text-3xl sm:text-4xl text-biru-900 mb-3 font-bold"></div>
+                    <p id="translationQ" class="text-sm text-neutral-500 font-300"></p>
+                </div>
+                <div id="quizOptions" class="grid gap-3 mb-8"></div>
+                <div class="flex justify-center">
+                    <button id="quizNext" onclick="nextQuestion()" class="hidden items-center gap-2 px-6 py-3 bg-biru-600 hover:bg-biru-700 text-white text-sm font-600 rounded-xl shadow-md shadow-biru-200 transition-all duration-200">
+                        Soal Berikutnya
+                        <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+                    </button>
+                </div>
+                <div id="quizResult" class="hidden text-center py-8">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-biru-100 to-biru-200 flex items-center justify-center mx-auto mb-6">
+                        <iconify-icon id="resultIcon" icon="solar:emoji-funny-circle-bold" width="40" class="text-biru-600"></iconify-icon>
+                    </div>
+                    <h3 id="resultTitle" class="text-xl font-bold text-neutral-900 mb-2"></h3>
+                    <p id="resultDesc" class="text-sm text-neutral-500 font-300 mb-6"></p>
+                    <div id="resultScore" class="text-4xl font-bold text-biru-700 mb-8"></div>
+                    <button onclick="resetQuiz()" class="inline-flex items-center gap-2 px-6 py-3 bg-biru-600 hover:bg-biru-700 text-white text-sm font-600 rounded-xl shadow-md shadow-biru-200 transition-all">
+                        <iconify-icon icon="solar:refresh-linear" width="16"></iconify-icon>
+                        Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="py-20 sm:py-28 bg-stone-50 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-biru-50 border border-biru-100 mb-5">
+                    <iconify-icon icon="solar:chat-square-like-bold" width="14" class="text-biru-600"></iconify-icon>
+                    <span class="text-[11px] font-700 text-biru-700 tracking-wider uppercase">Testimoni</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-500 tracking-tight text-neutral-900 mb-4">Kata Mereka tentang E-Nasha</h2>
+                <p class="text-sm text-neutral-500 font-300 leading-relaxed">Ribuan pelajar telah merasakan manfaat belajar Nahwu Sharaf di E-Nasha</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-600 font-300 leading-relaxed mb-6">"Alhamdulillah, setelah belajar di E-Nasha saya bisa memahami i'rab ayat Al-Qur'an sendiri. Materinya sangat terstruktur dan mudah dipahami."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="assets/img/avatar-1.jpg" alt="Avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://picsum.photos/seed/avatar1/80/80.jpg'">
+                        <div>
+                            <div class="text-sm font-600 text-neutral-900">Ahmad Fauzi</div>
+                            <div class="text-xs text-neutral-400">Mahasiswa Pondok</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-600 font-300 leading-relaxed mb-6">"Fitur kuis interaktifnya sangat membantu mengukur pemahaman. Saya jadi lebih semangat belajar karena ada gamifikasinya juga."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="assets/img/avatar-2.jpg" alt="Avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://picsum.photos/seed/avatar2/80/80.jpg'">
+                        <div>
+                            <div class="text-sm font-600 text-neutral-900">Siti Aisyah</div>
+                            <div class="text-xs text-neutral-400">Ibu Rumah Tangga</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                        <iconify-icon icon="solar:star-bold" width="14" class="text-gold-500"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-600 font-300 leading-relaxed mb-6">"Sebagai pengajar, saya merekomendasikan E-Nasha ke santri-santri saya. Penjelasan Sharaf-nya paling jelas yang pernah saya temukan secara online."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="assets/img/avatar-3.jpg" alt="Avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://picsum.photos/seed/avatar3/80/80.jpg'">
+                        <div>
+                            <div class="text-sm font-600 text-neutral-900">Ust. Ridwan Hakim</div>
+                            <div class="text-xs text-neutral-400">Pengajar Nahwu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-br from-biru-900 via-biru-800 to-biru-950">
+        <div class="absolute inset-0 pattern-islamic"></div>
+        <div class="absolute top-10 right-20 w-80 h-80 bg-biru-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-20 w-60 h-60 bg-gold-500/8 rounded-full blur-3xl"></div>
+        <div class="relative z-10 max-w-3xl mx-auto px-5 text-center">
+            <div class="arabic-text text-white text-5xl sm:text-7xl font-bold mb-6 select-none">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ</div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-500 text-white tracking-tight mb-5 leading-tight">Mulai Perjalanan<br>Belajar Anda Sekarang</h2>
+            <p class="text-base text-white/50 font-300 leading-relaxed mb-10 max-w-lg mx-auto">Bergabung dengan 2.500+ pelajar yang sudah merasakan kemudahan belajar Nahwu Sharaf bersama E-Nasha. Gratis untuk memulai.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal('registerModal')" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-biru-800 font-600 text-sm rounded-2xl hover:bg-biru-50 shadow-lg shadow-black/20 hover:shadow-xl transition-all duration-300">
+                    Daftar Gratis Sekarang
+                    <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                </button>
+                <a href="#materi" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/15 text-white font-500 text-sm rounded-2xl hover:bg-white/15 transition-all duration-300">Jelajahi Materi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TENTANG ========== -->
+    <section id="tentang" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-xl">
+                        <img src="assets/img/icon1.png" alt="Tentang E-Nasha" class="w-full h-80 sm:h-96 object-cover" onerror="this.src='https://picsum.photos/seed/nasha-about/600/400.jpg'">
+                    </div>
+                    <div class="absolute -bottom-5 -right-3 sm:right-6 bg-white rounded-2xl p-5 shadow-xl border border-neutral-100">
+                        <div class="text-3xl font-bold text-biru-700">3+</div>
+                        <div class="text-xs text-neutral-500 mt-1">Tahun Melayani<br>Umat</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-biru-50 border border-biru-100 mb-5">
+                        <iconify-icon icon="solar:info-circle-bold" width="14" class="text-biru-600"></iconify-icon>
+                        <span class="text-[11px] font-700 text-biru-700 tracking-wider uppercase">Tentang Kami</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-500 tracking-tight text-neutral-900 mb-5">Mengapa E-Nasha?</h2>
+                    <p class="text-sm text-neutral-500 font-300 leading-relaxed mb-6"><strong class="font-600 text-neutral-700">E-Nasha</strong> lahir dari keprihatinan atas sulitnya akses belajar Nahwu dan Sharaf secara terstruktur dan modern. Kami percaya bahwa ilmu alat untuk memahami Al-Qur'an dan Sunnah harus bisa diakses oleh siapa saja, kapan saja.</p>
+                    <p class="text-sm text-neutral-500 font-300 leading-relaxed mb-8">Dengan kurikulum yang disusun oleh para ustadz dan ahli bahasa Arab berpengalaman, E-Nasha menghadirkan pengalaman belajar yang interaktif, menyenangkan, dan bertahap — dari tingkat pemula hingga lanjutan.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-biru-100 flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="solar:check-circle-bold" width="16" class="text-biru-600"></iconify-icon></div>
+                            <div><div class="text-sm font-600 text-neutral-800">Kurikulum Bersanad</div><div class="text-xs text-neutral-500 font-300">Materi merujuk ke kitab-kitab klasik yang masyhur</div></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-biru-100 flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="solar:check-circle-bold" width="16" class="text-biru-600"></iconify-icon></div>
+                            <div><div class="text-sm font-600 text-neutral-800">Pengajar Bersertifikat</div><div class="text-xs text-neutral-500 font-300">Tim pengajar lulusan pondok pesantren terkemuka</div></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-biru-100 flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="solar:check-circle-bold" width="16" class="text-biru-600"></iconify-icon></div>
+                            <div><div class="text-sm font-600 text-neutral-800">Gratis & Terbuka</div><div class="text-xs text-neutral-500 font-300">Semua materi dasar dapat diakses tanpa biaya</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-biru-950 text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-biru-500 to-biru-700 flex items-center justify-center">
+                            <span class="font-arabic text-white text-lg font-bold leading-none">ن</span>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight">E-Nasha</span>
+                    </div>
+                    <p class="text-sm text-white/40 font-300 leading-relaxed mb-5">Platform e-learning Nahwu dan Sharaf terlengkap untuk memudahkan umat memahami bahasa Al-Qur'an.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition"><iconify-icon icon="mdi:instagram" width="18" class="text-white/60"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition"><iconify-icon icon="mdi:youtube" width="18" class="text-white/60"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition"><iconify-icon icon="mdi:telegram" width="18" class="text-white/60"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition"><iconify-icon icon="mdi:whatsapp" width="18" class="text-white/60"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-700 tracking-widest uppercase text-white/30 mb-5">Materi</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Nahwu Dasar</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Nahwu Lanjutan</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Sharaf Dasar</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Sharaf Lanjutan</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">I'rab Al-Qur'an</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-700 tracking-widest uppercase text-white/30 mb-5">Platform</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-sm text-white/50 hover:text-white transition">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-700 tracking-widest uppercase text-white/30 mb-5">Newsletter</h4>
+                    <p class="text-sm text-white/40 font-300 leading-relaxed mb-4">Dapatkan tips belajar Nahwu Sharaf mingguan langsung ke email Anda.</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Email Anda" class="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-biru-500 transition">
+                        <button onclick="subscribeNewsletter()" class="px-4 py-2.5 bg-biru-600 hover:bg-biru-700 rounded-xl transition"><iconify-icon icon="solar:arrow-right-linear" width="18" class="text-white"></iconify-icon></button>
+                    </div>
+                    <div id="newsletterMsg" class="hidden mt-2 text-xs text-biru-400 font-500"></div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-white/30 font-300">&copy; 2025 E-Nasha. Semua hak dilindungi.</p> <p class="text-xs text-white/30 font-300"><i>Design by: SantriCode</i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== MODALS ========== -->
+    <div id="loginModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.5);backdrop-filter:blur(4px)">
+        <div class="bg-white rounded-3xl w-full max-w-md p-8 shadow-2xl animate-slide-up relative">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-neutral-100 flex items-center justify-center transition"><iconify-icon icon="solar:close-circle-linear" width="22" class="text-neutral-400"></iconify-icon></button>
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-biru-500 to-biru-700 flex items-center justify-center mx-auto mb-4"><span class="font-arabic text-white text-xl font-bold leading-none">ن</span></div>
+                <h3 class="text-xl font-bold text-neutral-900">Masuk ke E-Nasha</h3>
+                <p class="text-sm text-neutral-500 font-300 mt-1">Lanjutkan perjalanan belajar Anda</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div><label class="text-xs font-600 text-neutral-600 mb-1.5 block">Email</label><input type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 bg-stone-50 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:border-biru-500 focus:ring-2 focus:ring-biru-100 transition"></div>
+                <div><label class="text-xs font-600 text-neutral-600 mb-1.5 block">Password</label><input type="password" required placeholder="••••••••" class="w-full px-4 py-3 bg-stone-50 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:border-biru-500 focus:ring-2 focus:ring-biru-100 transition"></div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-biru-600 to-biru-700 text-white font-600 text-sm rounded-xl shadow-md shadow-biru-200 hover:shadow-lg transition-all">Masuk</button>
+            </form>
+            <p class="text-center text-xs text-neutral-400 mt-5">Belum punya akun? <button onclick="closeModal('loginModal');openModal('registerModal')" class="text-biru-600 font-600 hover:underline">Daftar</button></p>
+        </div>
+    </div>
+
+    <div id="registerModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.5);backdrop-filter:blur(4px)">
+        <div class="bg-white rounded-3xl w-full max-w-md p-8 shadow-2xl animate-slide-up relative">
+            <button onclick="closeModal('registerModal')" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-neutral-100 flex items-center justify-center transition"><iconify-icon icon="solar:close-circle-linear" width="22" class="text-neutral-400"></iconify-icon></button>
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-biru-500 to-biru-700 flex items-center justify-center mx-auto mb-4"><span class="font-arabic text-white text-xl font-bold leading-none">ن</span></div>
+                <h3 class="text-xl font-bold text-neutral-900">Daftar Akun Baru</h3>
+                <p class="text-sm text-neutral-500 font-300 mt-1">Mulai belajar Nahwu Sharaf sekarang</p>
+            </div>
+            <form onsubmit="handleRegister(event)" class="space-y-4">
+                <div><label class="text-xs font-600 text-neutral-600 mb-1.5 block">Nama Lengkap</label><input type="text" required placeholder="Ahmad Fauzi" class="w-full px-4 py-3 bg-stone-50 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:border-biru-500 focus:ring-2 focus:ring-biru-100 transition"></div>
+                <div><label class="text-xs font-600 text-neutral-600 mb-1.5 block">Email</label><input type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 bg-stone-50 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:border-biru-500 focus:ring-2 focus:ring-biru-100 transition"></div>
+                <div><label class="text-xs font-600 text-neutral-600 mb-1.5 block">Password</label><input type="password" required placeholder="Min. 8 karakter" class="w-full px-4 py-3 bg-stone-50 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:border-biru-500 focus:ring-2 focus:ring-biru-100 transition"></div>
+                <div><label class="text-xs font-600 text-neutral-600 mb-1.5 block">Level</label><select class="w-full px-4 py-3 bg-stone-50 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:border-biru-500 focus:ring-2 focus:ring-biru-100 transition text-neutral-600"><option>Pemula — Belum pernah belajar</option><option>Menengah — Pernah belajar dasar</option><option>Lanjutan — Sudah menguasai dasar</option></select></div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-biru-600 to-biru-700 text-white font-600 text-sm rounded-xl shadow-md shadow-biru-200 hover:shadow-lg transition-all">Daftar Gratis</button>
+            </form>
+            <p class="text-center text-xs text-neutral-400 mt-5">Sudah punya akun? <button onclick="closeModal('registerModal');openModal('loginModal')" class="text-biru-600 font-600 hover:underline">Masuk</button></p>
+        </div>
+    </div>
+
+    <div id="videoModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.7);backdrop-filter:blur(6px)">
+        <div class="bg-biru-950 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl animate-slide-up relative">
+            <button onclick="closeModal('videoModal')" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition"><iconify-icon icon="solar:close-circle-linear" width="22" class="text-white/70"></iconify-icon></button>
+            <div class="aspect-video bg-black flex items-center justify-center">
+                <div class="text-center">
+                    <div class="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-white/15 transition" onclick="closeModal('videoModal')"><iconify-icon icon="solar:play-bold" width="32" class="text-white ml-1"></iconify-icon></div>
+                    <p class="text-white/40 text-sm">Video Demo E-Nasha</p>
+                    <p class="text-white/25 text-xs mt-1">Klik untuk menutup</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[200] hidden">
+        <div class="glass-card rounded-2xl px-5 py-3.5 shadow-xl flex items-center gap-3 animate-slide-up">
+            <iconify-icon id="toastIcon" icon="solar:check-circle-bold" width="20" class="text-biru-600"></iconify-icon>
+            <span id="toastText" class="text-sm font-500 text-neutral-700"></span>
+        </div>
+    </div>
+
+       <style type='text/css'>
+        .stickywrap {
+            width: 100%;
+            margin: auto;
+            text-align: center;
+            float: none;
+            overflow: hidden;
+            display: scroll;
+            position: fixed;
+            bottom: 0;
+            z-index: 9999
+        }
+
+        .stickyzone {
+            text-align: center;
+            display: block;
+            max-width: 970px;
+            height: auto;
+            overflow: hidden;
+            margin: auto
+        }
+
+        .stickyzone img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: middle
+        }
+
+        .stickyclose {
+            cursor: pointer;
+            text-align: center
+        }
+    </style>
+   <script type="text/javascript">
+  $(document).ready(function() {
+    $('img#closed').click(function() {
+      $('#bl_banner').hide(90);
+    });
+  });
+</script>
+
+<div id="stickyb" class="stickywrap">
+  <div>
+    <a id="close-stickyb"
+       onclick="document.getElementById('stickyb').style.display = 'none';"
+       href="#"
+       aria-label="Close this ad"
+       class="stickyclose">
+      ×
+    </a>
+  </div>
+  <div class="stickyzone">
+    <a href='https://seutaskenangan.my.id/order'><img src="https://seutaskenangan.my.id/iklan/iklan-sk.gif" alt="Advertisement" /></a>
+  </div>
+</div>
+<style>.stickyclose {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.stickywrap {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 9999;
+}</style>
+
+    <!-- ========== JS ========== -->
+    <script>
+        function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+
+        function switchTab(tab) {
+            const nt = document.getElementById('tab-nahwu'), st = document.getElementById('tab-sharaf');
+            const nc = document.getElementById('content-nahwu'), sc = document.getElementById('content-sharaf');
+            if (tab === 'nahwu') {
+                nt.className = 'tab-active px-6 py-2.5 text-sm font-600 rounded-xl transition-all duration-300';
+                st.className = 'px-6 py-2.5 text-sm font-600 text-neutral-500 rounded-xl hover:text-neutral-700 transition-all duration-300';
+                nc.classList.remove('hidden'); sc.classList.add('hidden');
+            } else {
+                st.className = 'tab-active px-6 py-2.5 text-sm font-600 rounded-xl transition-all duration-300';
+                nt.className = 'px-6 py-2.5 text-sm font-600 text-neutral-500 rounded-xl hover:text-neutral-700 transition-all duration-300';
+                sc.classList.remove('hidden'); nc.classList.add('hidden');
+            }
+        }
+
+        const quizData = [
+            { arabic: 'الْكَلاَمُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ', translation: 'Definisi Kalam menurut ilmu Nahwu...', options: ['Lafadz yang tersusun dan bermakna','Setiap suara yang keluar dari mulut','Huruf yang memiliki arti','Kata tunggal yang bermakna'], correct: 0 },
+            { arabic: 'أَقْسَامُ الْكَلاَمِ ثَلاَثَةٌ', translation: 'Kalam terbagi menjadi berapa bagian?', options: ['Dua bagian','Tiga bagian','Empat bagian','Lima bagian'], correct: 1 },
+            { arabic: 'الْمُبْتَدَأُ مَرْفُوعٌ', translation: 'Apa hukum i\'rab Mubtada\'?', options: ['Manshub','Majrur','Mardhuf','Marfu\''], correct: 3 },
+            { arabic: 'عَلاَمَةُ الرَّفْعِ فِي الْمُذَكَّرِ الْمُفْرَدِ هِيَ الضَّمَّةُ', translation: 'Tanda rafa\' pada mudzakkar mufrad adalah...', options: ['Kasroh','Fathah','Dhammah','Sukun'], correct: 2 },
+            { arabic: 'حُرُوفُ الْجَرِّ مِنْهَا (مِنْ – إِلَى – عَنْ – عَلَى – فِي)', translation: 'Yang bukan termasuk huruf jar adalah...', options: ['في','من','على','إنَّ'], correct: 3 }
+        ];
+
+        let currentQuestion = 0, score = 0, answered = false;
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('arabicQ').textContent = q.arabic;
+            document.getElementById('translationQ').textContent = q.translation;
+            document.getElementById('quizProgress').textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            document.getElementById('quizBar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            document.getElementById('quizNext').classList.add('hidden');
+            document.getElementById('quizNext').style.display = 'none';
+            answered = false;
+            const oc = document.getElementById('quizOptions');
+            oc.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option w-full text-left px-5 py-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-700 font-400 hover:cursor-pointer';
+                btn.innerHTML = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-stone-100 text-xs font-700 text-neutral-500 mr-3 flex-shrink-0">${String.fromCharCode(65 + i)}</span>${opt}`;
+                btn.onclick = () => selectAnswer(i, btn);
+                oc.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(index, btn) {
+            if (answered) return;
+            answered = true;
+            const q = quizData[currentQuestion];
+            document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+                opt.style.cursor = 'default';
+                if (i === q.correct) { opt.classList.add('correct'); opt.querySelector('span').className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-nasha-100 text-xs font-700 text-green-700 mr-3 flex-shrink-0'; }
+                if (i === index && i !== q.correct) { opt.classList.add('wrong'); opt.querySelector('span').className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-red-100 text-xs font-700 text-red-700 mr-3 flex-shrink-0'; }
+            });
+            if (index === q.correct) { score++; document.getElementById('quizScore').textContent = `Skor: ${score}`; }
+            if (currentQuestion < quizData.length - 1) { const nb = document.getElementById('quizNext'); nb.classList.remove('hidden'); nb.style.display = 'inline-flex'; } else { setTimeout(showResult, 800); }
+        }
+
+        function nextQuestion() { currentQuestion++; loadQuestion(); }
+
+        function showResult() {
+            document.getElementById('quizQuestion').classList.add('hidden');
+            document.getElementById('quizOptions').classList.add('hidden');
+            document.getElementById('quizNext').style.display = 'none';
+            document.getElementById('quizProgress').classList.add('hidden');
+            document.getElementById('quizScore').classList.add('hidden');
+            document.getElementById('quizBar').parentElement.classList.add('hidden');
+            const r = document.getElementById('quizResult'); r.classList.remove('hidden');
+            document.getElementById('resultScore').textContent = `${score}/${quizData.length}`;
+            const p = (score / quizData.length) * 100;
+            if (p >= 80) { document.getElementById('resultIcon').setAttribute('icon','solar:emoji-funny-circle-bold'); document.getElementById('resultTitle').textContent = 'Luar Biasa! 🎉'; document.getElementById('resultDesc').textContent = 'Pemahaman Nahwu dasar Anda sangat baik. Lanjutkan ke materi berikutnya!'; }
+            else if (p >= 60) { document.getElementById('resultIcon').setAttribute('icon','solar:emoji-funny-square-bold'); document.getElementById('resultTitle').textContent = 'Bagus! 👍'; document.getElementById('resultDesc').textContent = 'Pemahaman Anda cukup baik. Perbanyak latihan untuk hasil lebih optimal.'; }
+            else { document.getElementById('resultIcon').setAttribute('icon','solar:emoji-sad-circle-bold'); document.getElementById('resultTitle').textContent = 'Semangat! 💪'; document.getElementById('resultDesc').textContent = 'Jangan menyerah! Ulangi materi dasar dan coba lagi kuis ini.'; }
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0; score = 0; answered = false;
+            document.getElementById('quizScore').textContent = 'Skor: 0';
+            ['quizQuestion','quizOptions','quizProgress','quizScore'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+            document.getElementById('quizBar').parentElement.classList.remove('hidden');
+            document.getElementById('quizResult').classList.add('hidden');
+            loadQuestion();
+        }
+
+        loadQuestion();
+
+        function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+        function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow = ''; }
+        document.querySelectorAll('[id$="Modal"]').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
+
+        function handleLogin(e) { e.preventDefault(); closeModal('loginModal'); showToast('Berhasil masuk! Selamat belajar kembali.'); }
+        function handleRegister(e) { e.preventDefault(); closeModal('registerModal'); showToast('Akun berhasil dibuat! Selamat belajar di E-Nasha.'); }
+
+        function subscribeNewsletter() {
+            const inp = document.querySelector('input[type="email"][placeholder="Email Anda"]');
+            const msg = document.getElementById('newsletterMsg');
+            if (inp && inp.value.includes('@')) { inp.value = ''; msg.textContent = '✓ Berhasil berlangganan!'; msg.className = 'mt-2 text-xs text-biru-400 font-500'; msg.classList.remove('hidden'); setTimeout(() => msg.classList.add('hidden'), 3000); }
+            else { msg.textContent = 'Masukkan email yang valid.'; msg.className = 'mt-2 text-xs text-red-400 font-500'; msg.classList.remove('hidden'); setTimeout(() => msg.classList.add('hidden'), 3000); }
+        }
+
+        function showToast(text) { const t = document.getElementById('toast'); document.getElementById('toastText').textContent = text; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3500); }
+
+        window.addEventListener('scroll', () => { const n = document.getElementById('navbar'); if (window.scrollY > 50) n.classList.add('shadow-sm'); else n.classList.remove('shadow-sm'); });
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    </script>
+</body>
+</html>
